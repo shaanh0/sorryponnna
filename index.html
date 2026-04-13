@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  background: #ffe6f0;
+  text-align: center;
+}
+
+/* TAP SCREEN */
+#tapScreen {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: #fff0f5;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  z-index: 10;
+}
+
+#tapScreen h2 {
+  color: #ff4d6d;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% {opacity: 0.6;}
+  50% {opacity: 1;}
+  100% {opacity: 0.6;}
+}
+
+/* FLOWERS */
+#flowers {
+  display: none;
+  font-size: 40px;
+  margin-top: 50px;
+}
+
+/* CONTENT */
+#content {
+  display: none;
+  opacity: 0;
+  background: white;
+  margin: 20px;
+  padding: 20px;
+  border-radius: 15px;
+}
+
+#introLine {
+  color: #ff4d6d;
+  opacity: 0;
+  transition: 1s;
+}
+
+#text {
+  text-align: left;
+  white-space: pre-line;
+}
+
+#responseMsg {
+  opacity: 0;
+  color: #ff4d6d;
+}
+
+/* END */
+#endingOverlay {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: black;
+  opacity: 0;
+  transition: 3s;
+}
+</style>
+</head>
+
+<body>
+
+<!-- TAP SCREEN -->
+<div id="tapScreen">
+  <h2>tap anywhere ❤️</h2>
+</div>
+
+<div id="flowers">🌹 🌸 🌷</div>
+
+<div id="content">
+  <h1>I’m Sorry ❤️</h1>
+  <h3 id="introLine"></h3>
+  <p id="text"></p>
+
+  <button onclick="forgive()">Forgive me?</button>
+  <p id="responseMsg"></p>
+</div>
+
+<div id="endingOverlay"></div>
+
+<audio id="bgMusic" loop>
+  <source src="song.mp3">
+</audio>
+
+<script>
+
+const introText = "myyy wooshiee fodhaaa kunjii ❤️";
+
+const msg = `
+
+hii my fodhaa,
+
+i know that i am not the best a person can get. from the beginning of this relationship, today we complete our 1 year… and i know i have been both the worst and the best during this time.
+
+ellam enikk oru kutty kali pole aayirunnu in the beginning… but now i know and realise how selfish i was, and how rude and shit i was to you. wallahi, i realise it now.
+
+i know i stopped doing many things for you, and wallahi i am sorry for who i was during this one year. i regret how i treated you all this time.
+
+i know and i realise and i understand who i am without you… a big zero.
+
+i want you to be with me, and for that i am ready to take any sacrifice in my journey to make you happy again. i am always here for you. i know i have made most things worse… but i will change, and i have already started changing.
+
+ponna… nee illande enikk pattilla. now i understand how grateful i am to have you. you are the most priceless and most worthy thing i could ever have in my life.
+
+thanks for this one year… and i am sorry for all the things i have put you through. sincerely, i am sorry. forgive me.
+
+i need you forever, and i will treat you better. you won’t have to cry because of me again.
+
+i love you the mostest of the mostest ❤️
+mwahhhh <3
+
+i will take care of you and look after you for the rest of my life. i love only youuu ponna ❤️
+
+looking back, i can see how my actions made you feel unvalued and unheard… and that really hurts me to realise.
+
+you are the best i could ever get.
+
+i’m sorry ❤️`;
+
+let i = 0;
+
+function type(){
+  if(i < msg.length){
+    document.getElementById("text").innerHTML += msg.charAt(i);
+    i++;
+    setTimeout(type,40);
+  } else {
+    setTimeout(()=>{
+      document.getElementById("endingOverlay").style.opacity=1;
+    },2000);
+  }
+}
+
+function startExperience(){
+  let audio = document.getElementById("bgMusic");
+  audio.volume = 0.3;
+  audio.play();
+
+  document.getElementById("tapScreen").style.display="none";
+  document.getElementById("flowers").style.display="block";
+
+  setTimeout(()=>{
+    document.getElementById("flowers").style.display="none";
+
+    let c = document.getElementById("content");
+    c.style.display="block";
+    c.style.opacity="1";
+
+    let intro = document.getElementById("introLine");
+    intro.innerText = introText;
+    intro.style.opacity="1";
+
+    setTimeout(type,2000);
+  },2000);
+}
+
+function forgive(){
+  let msg = document.getElementById("responseMsg");
+  msg.innerText="Thank you for hearing me ❤️";
+  msg.style.opacity="1";
+}
+
+/* TAP TO START (UNLOCKS AUDIO) */
+document.body.addEventListener("click", function(){
+  startExperience();
+}, { once: true });
+
+</script>
+
+</body>
+</html>
